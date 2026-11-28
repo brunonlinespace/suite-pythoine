@@ -1,3 +1,60 @@
+# Suite Pythoine 1.0.0-x2.10 — Safe Qt Appearance Guard Shutdown
+
+**Baseline:** issued `1.0.0-x2.9`. Focused native-crash mitigation following MaqaronyPad 1.1.7's appearance-guard lifetime pattern; no Wave 2 module relocation.
+
+- Replace the unowned single-shot restoration callback with a parent-owned `QTimer` stopped during shutdown.
+- Keep only a weak reference to SuiteWindow inside the appearance guard; mark guard inactive before disconnecting Qt callbacks.
+- Disconnect the guard's application-wide event filter, `colorSchemeChanged` signal and `aboutToQuit` signal before QApplication/SIP object cleanup.
+- Explicitly shut down the guard and remove SuiteWindow's separate application-wide event filter on `closeEvent`, including the Suite uninstall early-return and AppImage smoke-test paths.
+- Preserve existing Light, Dark, System, disabled palette, destructive-action styling and restore/repaint behavior.
+- Preserve all installation, Recovery, Purge, Store, catalogue, routing and version-management implementations, as well as the immutable root README.
+- Complete headless static regression and simulated theme-shutdown tests are required. The original Fedora 44/Python 3.14 SIP segmentation fault remains unverified until a live close/exit test on that host.
+
+---
+
+# Suite Pythoine 1.0.0-x2.9 — Application Page Actions and Repository Corrections
+
+**Baseline:** issued `1.0.0-x2.8`. Focused corrective release; no Wave 2 module relocation.
+
+- Relabel the editor Application Page's `New File…` button to `Launch`, retaining the existing no-filepath launch callback.
+- Remove only the Portable and AppImage `Open Folder` buttons from the Current Version panel. Keep Version History folder actions and the existing Launch/Restore handlers.
+- Correct the two trusted catalogue GitHub repository identifiers: Nuxpad 2 → `brunonlinespace/nuxpad`; LinSpectacles Hub → `linspectacles/linspectacles-hub`.
+- Advance the bundled catalogue revision from 12 to 13, preserving other fields and Store acceptance contracts.
+- Keep the approved root README untouched, including its manually maintained release line.
+- No changes to installation, Recovery, Purge, Prune, Store backend, routing, active versions or desktop integration.
+- A repository correction does not guarantee a published latest release; Store's online 404 handling is not modified.
+- Full historical static QA and scoped regression required. Fedora/KDE GUI and live Store checks remain unverified.
+
+---
+
+# Suite Pythoine 1.0.0-x2.8 — Theme State and KDE Appearance Correction
+
+**Baseline:** issued `1.0.0-x2.7`. This is a focused graphical-presentation correction, not a Wave 2 module relocation.
+
+- Give Light and Dark explicit neutral **Disabled** Qt palette groups; retain the established orange selection/link colours for enabled controls.
+- Disabled destructive buttons now display the selected theme's muted disabled text rather than the enabled red danger accent, without changing native button geometry.
+- Reapply an explicitly selected Light/Dark palette after Qt/KDE appearance events; use the existing System palette when System is selected.
+- Guard against self-triggered theme notifications; reapply only existing presentation, without saving preferences, changing menu selection, posting status messages, or rescanning managed applications.
+- Installation, Recovery, Purge, Prune, Store, catalogue, routing and all unrelated production code remain unchanged.
+- Historical QA and the new theme regression must pass; Fedora/KDE live theme toggling and AppImage behavior still require device testing.
+- The approved repository-root `README.md` remains byte-for-byte unchanged (including its manually maintained Current release field).
+
+---
+
+# Suite Pythoine 1.0.0-x2.7 — Single Documentation README
+
+**Baseline:** `1.0.0-x2.6` with the approved GitHub-root README. This release changes documentation ownership only.
+
+- The F1 / Help → Documentation action now opens the repository-root `README.md` for both portable-source and frozen runtimes.
+- Removed the redundant `suite_pythoine/docs/README.md`; kept `suite_pythoine/packaging/README.md` and every other documentation file untouched.
+- The Fedora AppImage builder now requires and bundles the root `README.md` for the frozen application, and copies that same file to the AppDir documentation location.
+- The approved root README is preserved byte-for-byte, including its historical `Current release: 1.0.0-x2.6` line. This release does not authorize changing the locked front page.
+- No Store, catalogue, installation, Recovery, Purge, Prune, routing, UI page or other application behavior was changed.
+- The `x2.7` QA regression checks portable/frozen documentation resolution, builder inputs, single-README ownership and the locked root SHA-256.
+- Actual Fedora/KDE graphical execution and AppImage build require on-device validation; these are not asserted by headless QA.
+
+---
+
 # Suite Pythoine 1.0.0-x2.6 — Missing GitHub Catalogue Repositories
 
 **Baseline:** issued `1.0.0-x2.5`. This is a catalogue metadata correction only, not a Wave 2 module relocation.
