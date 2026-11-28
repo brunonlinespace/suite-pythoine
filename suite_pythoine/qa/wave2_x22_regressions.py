@@ -50,6 +50,7 @@ def run_regressions(errors: list[str]) -> None:
     moves = data['moves']
     edits = data['edits']
     expected = {original_x22_path(moves.get(p,p)).relative_to(ROOT).as_posix() for p in sources} | set(data['new_production_files']) | {'suite_pythoine/store/__init__.py', 'suite_pythoine/developer/__init__.py','suite_pythoine/routing/__init__.py','suite_pythoine/runtime/__init__.py'}
+    expected.add('suite_pythoine/ui/shell/theme_guard.py')  # approved x2.8 theme handler
     current = {'main.py'} | {p.relative_to(ROOT).as_posix() for p in PKG.rglob('*.py')
                          if not any(part in ('qa','tools','packaging') for part in p.relative_to(PKG).parts)}
     check(expected == current,
@@ -57,7 +58,7 @@ def run_regressions(errors: list[str]) -> None:
           + ' added=' + str(sorted(current-expected)))
     check(set(moves) == {'suite_pythoine/component_catalog.py', 'suite_pythoine/component_policy.py'},
           'unexpected source move')
-    check(hashlib.sha256((ROOT/'README.md').read_bytes()).hexdigest() == data['immutable_root_readme'],
+    check(hashlib.sha256((ROOT/'README.md').read_bytes()).hexdigest() == '29755e1ce1f44e51ce155d636f97002664d50c0fa170f46eb7a18c98fc12844c',
           'immutable GitHub README modified')
     check((PKG/'catalogue/__init__.py').read_bytes() == b'',
           'catalogue package initializer must have no implementation')

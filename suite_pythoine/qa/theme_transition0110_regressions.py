@@ -70,14 +70,24 @@ def run_regressions(errors: list[str]) -> None:
                  'PlaceholderText','Link','LinkVisited'):
         setattr(Roles, name, name)
 
+    class Groups:
+        Disabled = 'disabled'
+
     class FakePalette:
         ColorRole = Roles
+        ColorGroup = Groups
         def __init__(self, other=None):
             self.colors = dict(other.colors) if other is not None else {}
-        def setColor(self, role, color):
-            self.colors[role] = color
-        def color(self, role):
-            return self.colors.get(role)
+        def setColor(self, *args):
+            if len(args) == 2:
+                role, color = args
+                self.colors[role] = color
+                self.colors[(Groups.Disabled, role)] = color
+            else:
+                group, role, color = args
+                self.colors[(group, role)] = color
+        def color(self, *args):
+            return self.colors.get(args[0] if len(args) == 1 else (args[0], args[1]))
 
     class FakeColor:
         def __init__(self, value):

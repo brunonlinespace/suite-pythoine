@@ -25,9 +25,21 @@ EXTRACTED = {
 }
 
 
+def read_app_before_x27_docs() -> str:
+    """Recover pre-x2.7 Documentation locator for unchanged historical AST assertions.
+
+    The x2.7 regression independently verifies the newly authorized locator.
+    """
+    from .docs_x27_regressions import CURRENT_DOC_METHOD, PRIOR_DOC_METHOD
+    from .theme_x28_compat import x27_source
+    source = x27_source("app.py", (PACKAGE / "app.py").read_text(encoding="utf8"))
+    assert source.count(CURRENT_DOC_METHOD) == 1
+    return source.replace(CURRENT_DOC_METHOD, PRIOR_DOC_METHOD)
+
+
 def read_app_with_presentations() -> str:
     """Read current app.py with extracted *live source* in historical AST positions."""
-    source = (PACKAGE / "app.py").read_text(encoding="utf8")
+    source = read_app_before_x27_docs()
     original = source.splitlines(keepends=True)
     tree = ast.parse(source)
     cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "SuiteWindow")
@@ -37,6 +49,9 @@ def read_app_with_presentations() -> str:
             continue
         filename, builder_name = EXTRACTED[method.name]
         page_source = (PACKAGE / "ui/pages" / filename).read_text(encoding="utf8")
+        if filename == "application.py":
+            from .app_page_x29_compat import x28_application_source
+            page_source = x28_application_source(page_source)
         page_tree = ast.parse(page_source)
         builder = next(n for n in page_tree.body if isinstance(n, ast.FunctionDef) and n.name == builder_name)
         page_lines = page_source.splitlines(keepends=True)

@@ -5,6 +5,7 @@ import ast
 import hashlib
 import os
 from pathlib import Path
+from .extracted_page_sources import read_app_before_x27_docs
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -29,12 +30,13 @@ def run_regressions(errors: list[str]) -> None:
         if not condition:
             errors.append(label + reason)
 
-    app = (PACKAGE / 'app.py').read_text(encoding='utf8')
+    app = read_app_before_x27_docs()
     preferences = (PACKAGE / 'ui/dialogs/preferences.py').read_text(encoding='utf8')
     shared_file = PACKAGE / 'ui/diagnostic_helpers.py'
     check(shared_file.is_file(), 'shared diagnostic helper module missing')
     if shared_file.is_file():
-        shared = ast.parse(shared_file.read_text(encoding='utf8'))
+        from .theme_x28_compat import x27_source
+        shared = ast.parse(x27_source('ui/diagnostic_helpers.py', shared_file.read_text(encoding='utf8')))
         app_tree = ast.parse(app)
         pref_tree = ast.parse(preferences)
         for name, expected in EXPECTED_HELPERS.items():

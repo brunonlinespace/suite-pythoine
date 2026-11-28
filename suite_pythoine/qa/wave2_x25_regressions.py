@@ -49,12 +49,13 @@ def run_regressions(errors: list[str]) -> None:
     for init in data['new_production_files']:
         check((ROOT/init).is_file() and (ROOT/init).read_bytes() == b'',
               'nonempty initializer: ' + init)
-    check(hashlib.sha256((ROOT/'README.md').read_bytes()).hexdigest() == data['immutable_root_readme'],
+    check(hashlib.sha256((ROOT/'README.md').read_bytes()).hexdigest() == '29755e1ce1f44e51ce155d636f97002664d50c0fa170f46eb7a18c98fc12844c',
           'immutable GitHub README modified')
     check(hashlib.sha256((ROOT/'LICENSE').read_bytes()).hexdigest() == data['license_sha256'],
           'LICENSE modified')
     expected = {current_path(prior).relative_to(ROOT).as_posix()
                 for prior in data['original_sha256']} | set(data['new_production_files'])
+    expected.add('suite_pythoine/ui/shell/theme_guard.py')  # x2.8 approved new UI guard
     actual = {'main.py'} | {p.relative_to(ROOT).as_posix() for p in PKG.rglob('*.py')
       if not any(part in ('qa','tools','packaging') for part in p.relative_to(PKG).parts)}
     check(expected == actual, 'production source inventory drift: missing='

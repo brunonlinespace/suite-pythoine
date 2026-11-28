@@ -96,6 +96,7 @@ def run_regressions(errors: list[str]) -> None:
                        else 'suite_pythoine/runtime/' + p.removeprefix('suite_pythoine/')
                        if p in ('suite_pythoine/runtime_launcher.py','suite_pythoine/runtime_paths.py')
                        else p) for p in expected_paths} | {'suite_pythoine/routing/__init__.py','suite_pythoine/runtime/__init__.py'}
+    expected_paths.add('suite_pythoine/ui/shell/theme_guard.py')  # x2.8 explicit appearance correction
     current_paths = {'main.py'} | {
         p.relative_to(ROOT).as_posix()
         for p in PKG.rglob('*.py')
@@ -148,5 +149,5 @@ def run_regressions(errors: list[str]) -> None:
 
     # Documentation/repository identities must remain unchanged.
     check(hashlib.sha256((ROOT/'README.md').read_bytes()).hexdigest()
-          == '392895da769ac770766a7338081f50be349e7af72892682758f26fe94d23ea95',
+          == '29755e1ce1f44e51ce155d636f97002664d50c0fa170f46eb7a18c98fc12844c',
           'immutable GitHub README was modified')

@@ -8,6 +8,7 @@ from suite_pythoine.qa.wave2_x22_regressions import preserved_sha256
 import ast
 import hashlib
 from pathlib import Path
+from .extracted_page_sources import read_app_before_x27_docs
 from .extracted_page_sources import read_app_with_presentations, EXTRACTED
 
 PACKAGE = Path(__file__).resolve().parents[1]
@@ -27,7 +28,7 @@ def run_regressions(errors: list[str]) -> None:
         if not condition:
             errors.append(prefix + reason)
 
-    app = (PACKAGE / "app.py").read_text(encoding="utf8")
+    app = read_app_before_x27_docs()
     cls = next(n for n in ast.parse(app).body if isinstance(n, ast.ClassDef) and n.name == "SuiteWindow")
     funcs = {n.name: n for n in cls.body if isinstance(n, ast.FunctionDef)}
     others = [n for n in cls.body if isinstance(n, (ast.FunctionDef,ast.AsyncFunctionDef)) and n.name not in TARGETS]

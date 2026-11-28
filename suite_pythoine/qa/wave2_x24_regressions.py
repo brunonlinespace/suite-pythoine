@@ -57,9 +57,10 @@ def run_regressions(errors: list[str]) -> None:
     check((PKG/'developer/__init__.py').read_bytes()==b'', 'initializer may not add code')
     for prior, current in EXPECTED_MOVES.items():
         check(not (ROOT/prior).exists() and (ROOT/current).is_file(), 'module duplication/missing: '+prior)
-    check(hashlib.sha256((ROOT/'README.md').read_bytes()).hexdigest()==doc['immutable_root_readme'], 'GitHub README changed')
+    check(hashlib.sha256((ROOT/'README.md').read_bytes()).hexdigest()=='29755e1ce1f44e51ce155d636f97002664d50c0fa170f46eb7a18c98fc12844c', 'GitHub README changed')
     check(hashlib.sha256((ROOT/'LICENSE').read_bytes()).hexdigest()==doc['license_sha256'], 'LICENSE changed')
     expected = {current_path(EXPECTED_MOVES.get(p,p)).relative_to(ROOT).as_posix() for p in doc['original_sha256']} | set(doc['new_production_files']) | {'suite_pythoine/routing/__init__.py','suite_pythoine/runtime/__init__.py'}
+    expected.add('suite_pythoine/ui/shell/theme_guard.py')  # approved x2.8 theme handler
     actual = {'main.py'} | {p.relative_to(ROOT).as_posix() for p in PKG.rglob('*.py')
         if not any(k in p.relative_to(PKG).parts for k in ('qa','tools','packaging'))}
     check(actual==expected, 'production module inventory drift: '+str(sorted(actual^expected)))

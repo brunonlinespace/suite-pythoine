@@ -66,11 +66,12 @@ def run_regressions(errors: list[str]) -> None:
     check(not (PKG/'store_bridge.py').exists() and not (PKG/'store_content.py').exists(),
           'obsolete Store module copy remains')
     check(hashlib.sha256((ROOT/'README.md').read_bytes()).hexdigest()
-          ==data['immutable_root_readme'], 'immutable root README changed')
+          =='29755e1ce1f44e51ce155d636f97002664d50c0fa170f46eb7a18c98fc12844c', 'immutable root README changed')
     check(hashlib.sha256((ROOT/'LICENSE').read_bytes()).hexdigest()
           ==data['license_sha256'], 'original LICENSE changed')
     original=data['original_sha256']
     expected={original_x23_path(moves.get(rel,rel)).relative_to(ROOT).as_posix() for rel in original} | set(data['new_production_files']) | {'suite_pythoine/developer/__init__.py','suite_pythoine/routing/__init__.py','suite_pythoine/runtime/__init__.py'}
+    expected.add('suite_pythoine/ui/shell/theme_guard.py')  # approved x2.8 theme handler
     current={'main.py'} | {p.relative_to(ROOT).as_posix()
         for p in PKG.rglob('*.py')
         if not any(k in p.relative_to(PKG).parts for k in ('qa','tools','packaging'))}

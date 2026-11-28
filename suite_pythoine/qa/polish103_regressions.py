@@ -92,7 +92,7 @@ def run_regressions(errors: list[str]) -> None:
 
     # Destructive styling keeps native shape while slightly improving contrast.
     check('accent = QColor("#dc6262")' in shared and "mix = 0.07" in shared and
-          'button.setStyleSheet("QPushButton { color: #dc6262; }")' in shared,
+          '"QPushButton { color: #dc6262; } "' in shared and 'QPushButton:disabled' in shared,
           "destructive button contrast was not adjusted as agreed")
     check("border:" not in shared[shared.index("def _style_destructive_button"):],
           "destructive helper reintroduced custom border geometry")

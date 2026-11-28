@@ -73,7 +73,7 @@ def run_regressions(errors: list[str]) -> None:
 
     # Destructive treatment keeps the native button frame: no custom red border.
     check("def _style_destructive_button(button: QPushButton)" in shared and
-          'button.setStyleSheet("QPushButton { color: #dc6262; }")' in shared and
+          '"QPushButton { color: #dc6262; } "' in shared and 'QPushButton:disabled' in shared and
           "QPalette.ColorRole.Button" in shared,
           "native-shape destructive tint helper missing")
     check("border: 1px solid #bc5050" not in app,

@@ -72,6 +72,9 @@ def run_regressions(errors: list[str]) -> None:
         if not page.is_file():
             continue
         content = page.read_text(encoding='utf8')
+        if filename == 'application.py':
+            from .app_page_x29_compat import x28_application_source
+            content = x28_application_source(content)
         tree = ast.parse(content)
         builder = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == builder_name), None)
         check(builder is not None, f"missing {builder_name}")

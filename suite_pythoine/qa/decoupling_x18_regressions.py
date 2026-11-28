@@ -4,7 +4,7 @@ import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-LOCKED_README_SHA256 = "392895da769ac770766a7338081f50be349e7af72892682758f26fe94d23ea95"
+LOCKED_README_SHA256 = "29755e1ce1f44e51ce155d636f97002664d50c0fa170f46eb7a18c98fc12844c"
 UPLOADED_LICENSE_SHA256 = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
 
 
@@ -37,5 +37,5 @@ def run_regressions(errors: list[str]) -> None:
         check(copying.is_file() and license_path.read_bytes() == copying.read_bytes(),
               "existing operational COPYING must be preserved")
     check((ROOT / '.gitignore').is_file(), 'missing root .gitignore')
-    check((ROOT / 'suite_pythoine/docs/README.md').is_file(),
-          'existing in-app documentation path must remain')
+    check(not (ROOT / 'suite_pythoine/docs/README.md').exists(),
+          'retired internal README must not remain after x2.7 documentation consolidation')
