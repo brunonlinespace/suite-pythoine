@@ -238,17 +238,17 @@ simply because it can also be managed by Suite Pythoine.
 
 <p align="center">
   <img
-    src="Screenshots/Screenshot_20260918_122645.png"
+    src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/suite-pythoine/Screenshot_20260918_122645.png"
     alt="Suite Pythoine"
     width="280"
   >
   <img
-    src="Screenshots/Screenshot_20260918_122649.png"
+    src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/suite-pythoine/Screenshot_20260918_122649.png"
     alt="Suite Pythoine"
     width="280"
   >
   <img
-    src="Screenshots/Screenshot_20260918_122656.png"
+    src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/suite-pythoine/Screenshot_20260918_122656.png"
     alt="Suite Pythoine"
     width="280"
   >
@@ -259,27 +259,27 @@ simply because it can also be managed by Suite Pythoine.
 
 <p align="center">
   <img
-    src="Screenshots/Screenshot_20260918_123029.png"
+    src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/suite-pythoine/Screenshot_20260918_123029.png"
     alt="Suite Pythoine"
     width="280"
   >
   <img
-    src="Screenshots/Screenshot_20260918_123052.png"
+    src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/suite-pythoine/Screenshot_20260918_123052.png"
     alt="Suite Pythoine"
     width="280"
   >
   <img
-    src="Screenshots/Screenshot_20260918_123056.png"
+    src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/suite-pythoine/Screenshot_20260918_123056.png"
     alt="Suite Pythoine"
     width="280"
   >
   <img
-    src="Screenshots/Screenshot_20260918_123124.png"
+    src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/suite-pythoine/Screenshot_20260918_123124.png"
     alt="Suite Pythoine"
     width="280"
   >
   <img
-    src="Screenshots/Screenshot_20260918_123127.png"
+    src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/suite-pythoine/Screenshot_20260918_123127.png"
     alt="Suite Pythoine"
     width="280"
   >
