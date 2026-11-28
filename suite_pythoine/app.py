@@ -120,6 +120,7 @@ from .storage_migration import build_migration_plan
 from .ui.dialogs.shortcuts_dialog import ShortcutsDialog
 from .migration_wizard import StorageMigrationWizard
 from .ui.shell.suite_theme import apply_theme, normalize_theme
+from .ui.shell.theme_guard import AppearanceThemeGuard
 from .ui.helpers import _install_timestamp, _tree_size
 from .ui.diagnostic_helpers import (
     _diagnostic_canvas, _populate_diagnostic_canvas, _style_destructive_button,
@@ -265,6 +266,8 @@ class SuiteWindow(QMainWindow):
         # Store transactions and packaging smoke tests also construct this window.
         # No automatic desktop repair, including the Hub: a launcher is a
         # user-controlled executable target and must never be silently rewritten.
+        # Keep the saved explicit theme when the desktop changes appearance.
+        self._appearance_theme_guard = AppearanceThemeGuard(self)
         bootstrap_warning = os.environ.pop("SUITE_PYTHOINE_BOOTSTRAP_WARNING", "").strip()
         if bootstrap_warning:
             QTimer.singleShot(0, lambda message=bootstrap_warning: QMessageBox.warning(
@@ -5505,13 +5508,9 @@ class SuiteWindow(QMainWindow):
             QTimer.singleShot(0, self.showMaximized)
 
     def _documentation_path(self) -> Path | None:
-        candidates = (
-            self.runtime.package_root / "docs" / "README.md",
-            Path(__file__).resolve().parent / "docs" / "README.md",
-        )
-        for candidate in candidates:
-            if candidate.is_file():
-                return candidate.resolve(strict=False)
+        candidate = self.runtime.package_root.parent / "README.md"
+        if candidate.is_file():
+            return candidate.resolve(strict=False)
         return None
 
     def open_documentation(self) -> None:
@@ -5732,6 +5731,13 @@ class SuiteWindow(QMainWindow):
             event.accept()
             return
         self._closing = True
+        self._appearance_theme_guard.shutdown()
+        app = QApplication.instance()
+        if app is not None:
+            try:
+                app.removeEventFilter(self)
+            except RuntimeError:
+                pass
         self.watcher.stop()
         if self._suite_uninstall_exiting:
             # The reviewed helper plan captured exact preference file identities.

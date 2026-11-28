@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "publisher_id": "brunonlinespace",
-  "catalog_revision": 12,
+  "catalog_revision": 13,
   "components": [
     {
       "id": "suite-pythoine",
@@ -160,7 +160,7 @@
         "Nuxpad-2",
         "Nuxpad"
       ],
-      "repository": "brunonlinespace/nuxpad.py",
+      "repository": "brunonlinespace/nuxpad",
       "mime_types": [
         "text/plain",
         "text/x-log"
@@ -497,7 +497,7 @@
         "LinspectorSuite",
         "Linspector"
       ],
-      "repository": "linspectacles",
+      "repository": "linspectacles/linspectacles-hub",
       "capabilities": {
         "routing": false,
         "open": false,
