@@ -37,6 +37,6 @@
     <mediatype>application/typescript</mediatype>
   </provides>
   <releases>
-    <release version="1.0.0-x2.6" date="2026-11-03"/>
+    <release version="1.0.0-x2.10" date="2026-11-27"/>
   </releases>
 </component>

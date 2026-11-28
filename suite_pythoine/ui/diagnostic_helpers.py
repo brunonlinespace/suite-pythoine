@@ -59,9 +59,19 @@ def _style_destructive_button(button: QPushButton) -> None:
         round(base.green() * (1.0 - mix) + accent.green() * mix),
         round(base.blue() * (1.0 - mix) + accent.blue() * mix),
     )
+    # Save the native/theme-disabled roles before the two-argument overload,
+    # which otherwise applies the red enabled colour to Disabled as well.
+    disabled = QPalette.ColorGroup.Disabled
+    disabled_text = palette.color(disabled, QPalette.ColorRole.ButtonText)
+    disabled_button = palette.color(disabled, QPalette.ColorRole.Button)
     palette.setColor(QPalette.ColorRole.Button, tint)
     palette.setColor(QPalette.ColorRole.ButtonText, accent)
+    palette.setColor(disabled, QPalette.ColorRole.Button, disabled_button)
+    palette.setColor(disabled, QPalette.ColorRole.ButtonText, disabled_text)
     button.setPalette(palette)
     button.setProperty("suite_destructive", True)
-    # Text colour only: do not override border/shape, which belongs to the native theme.
-    button.setStyleSheet("QPushButton { color: #dc6262; }")
+    # Text colour only: preserve native Qt/KDE frame and disabled geometry.
+    button.setStyleSheet(
+        "QPushButton { color: #dc6262; } "
+        f"QPushButton:disabled {{ color: {disabled_text.name()}; }}"
+    )

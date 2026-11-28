@@ -1,4 +1,4 @@
-"""Suite Pythoine 1.0.0-x2.6 Wave-2 entry source/security release gate (Qt-free).
+"""Suite Pythoine 1.0.0-x2.10 Wave-2 entry source/security release gate (Qt-free).
 
 The pre-0.8.1 gate tested the now-retired central registry as a contract. This
 replacement exercises the live filesystem/launcher/Recovery contract instead.
@@ -78,8 +78,12 @@ from suite_pythoine.qa.wave2_x23_regressions import run_regressions as wave2_x23
 from suite_pythoine.qa.wave2_x24_regressions import run_regressions as wave2_x24_tests
 from suite_pythoine.qa.wave2_x25_regressions import run_regressions as wave2_x25_tests
 from suite_pythoine.qa.catalogue_x26_regressions import run_regressions as catalogue_x26_tests
+from suite_pythoine.qa.docs_x27_regressions import run_regressions as docs_x27_tests
+from suite_pythoine.qa.theme_x28_regressions import run_regressions as theme_x28_tests
+from suite_pythoine.qa.app_catalogue_x29_regressions import run_regressions as x29_tests
+from suite_pythoine.qa.theme_x210_regressions import run_regressions as x210_tests
 
-VERSION = '1.0.0-x2.6'
+VERSION = '1.0.0-x2.10'
 PACKAGE = Path(__file__).resolve().parent.parent
 ROOT = PACKAGE.parent
 EXCLUDED = {'.git', '.venv', 'venv', 'env', 'ENV', 'build', 'dist', '__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache'}
@@ -258,6 +262,10 @@ def audit(errors: list[str]) -> None:
     wave2_x24_tests(errors)
     wave2_x25_tests(errors)
     catalogue_x26_tests(errors)
+    docs_x27_tests(errors)
+    theme_x28_tests(errors)
+    x29_tests(errors)
+    x210_tests(errors)
     print('PASS: 1.0.0-x2.5 frozen x1.8 production dependencies/ownership baseline' if not errors else 'CHECK: x2.0 dependency baseline')
     print('PASS: 1.0.0-x1.8 immutable README/LICENSE/repository-root regression' if not errors else 'CHECK: 1.0.0-x1.8 repository regression')
     print('PASS: 1.0.0-x1.8 tracing-default and shared Qt helper regression' if not errors else 'CHECK: 1.0.0-x1.8 regressions')

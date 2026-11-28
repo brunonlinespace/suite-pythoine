@@ -95,12 +95,7 @@ def build_current_version_frame(self: SuiteWindow, editor: EditorEntry, version_
     launch_portable.clicked.connect(
         lambda _checked=False, item=version_info: self.launch_editor_version(editor, item, "portable")
     )
-    open_portable = QPushButton("Open Folder")
-    portable_root = version_info.portable_root
-    open_portable.setEnabled(bool(portable_root and portable_root.is_dir() and not portable_root.is_symlink()))
-    if portable_root is not None:
-        open_portable.clicked.connect(lambda _checked=False, target=portable_root: self.launcher.open_path(target))
-    add_runtime_row("Portable", "Installed" if version_info.has_portable else "Not installed", (launch_portable, open_portable))
+    add_runtime_row("Portable", "Installed" if version_info.has_portable else "Not installed", (launch_portable,))
 
     launch_appimage = QPushButton("Launch")
     launch_appimage.setEnabled(version_info.has_appimage and not version_info.validation_issue)
@@ -109,12 +104,7 @@ def build_current_version_frame(self: SuiteWindow, editor: EditorEntry, version_
     launch_appimage.clicked.connect(
         lambda _checked=False, item=version_info: self.launch_editor_version(editor, item, "appimage")
     )
-    appimage_folder = version_info.appimage_path.parent if version_info.appimage_path is not None else None
-    open_appimage = QPushButton("Open Folder")
-    open_appimage.setEnabled(bool(appimage_folder and appimage_folder.is_dir() and not appimage_folder.is_symlink()))
-    if appimage_folder is not None:
-        open_appimage.clicked.connect(lambda _checked=False, target=appimage_folder: self.launcher.open_path(target))
-    add_runtime_row("AppImage", "Installed" if version_info.has_appimage else "Not installed", (launch_appimage, open_appimage))
+    add_runtime_row("AppImage", "Installed" if version_info.has_appimage else "Not installed", (launch_appimage,))
 
     recovery_dir = version_info.recovery_dir or recovery_root(self.editors_root, editor.name, version_info.version)
     has_recovery = recovery_available(recovery_dir)
@@ -210,7 +200,7 @@ def populate_editor_details(self: SuiteWindow, layout: QVBoxLayout, editor: Edit
     settings_actions: tuple[tuple, ...]
     if editor.component_kind == "editor":
         application_actions = (
-            ("New File…", lambda: self.create_file_for_editor(editor), editor.available, ""),
+            ("Launch", lambda: self.create_file_for_editor(editor), editor.available, ""),
             ("Open File…", lambda: self.open_with_editor_prompt(editor), editor.available, ""),
             *technical_actions,
         )

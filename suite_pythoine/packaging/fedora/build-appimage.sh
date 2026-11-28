@@ -9,7 +9,7 @@ umask 022
 
 APP_NAME="Suite Pythoine"
 APP_ID="suite-pythoine"
-APP_VERSION="1.0.0-x2.6"
+APP_VERSION="1.0.0-x2.10"
 DESKTOP_ID="io.github.brunonlinespace.suite-pythoine"
 PUBLISHER_ID="brunonlinespace"
 
@@ -192,7 +192,7 @@ check_inputs() {
         "${APPIMAGE_PAYLOAD}/AppRun" "${APPIMAGE_PAYLOAD}/suite-pythoine.desktop" \
         "${APPIMAGE_PAYLOAD}/suite-pythoine.png" \
         "${APPIMAGE_PAYLOAD}/io.github.brunonlinespace.suite-pythoine.metainfo.xml" \
-        "${PROJECT_ROOT}/COPYING" "${DOCS_DIR}/README.md" "${DOCS_DIR}/QA.md" "${DOCS_DIR}/RELEASE_NOTES.md"; do
+        "${PROJECT_ROOT}/COPYING" "${PROJECT_ROOT}/README.md" "${DOCS_DIR}/QA.md" "${DOCS_DIR}/RELEASE_NOTES.md"; do
         require_file "$path"
     done
     for size in 16 24 32 48 64 128 256 512; do
@@ -318,6 +318,7 @@ freeze_application() {
         --distpath "$PYI_DIST" --workpath "$PYI_WORK" --specpath "$BUILD_ROOT" \
         --add-data "${VERIFIED_SOURCE}/suite_pythoine/assets:suite_pythoine/assets" \
         --add-data "${VERIFIED_SOURCE}/suite_pythoine/docs:suite_pythoine/docs" \
+        --add-data "${VERIFIED_SOURCE}/README.md:." \
         --add-data "${VERIFIED_SOURCE}/suite_pythoine/components.json:suite_pythoine" \
         --add-data "${VERIFIED_SOURCE}/suite_pythoine/suite_uninstall_worker.py:suite_pythoine" \
         --add-data "${VERIFIED_SOURCE}/suite_pythoine/suite_self_restore_worker.py:suite_pythoine" \
@@ -360,7 +361,7 @@ assemble_appdir() {
     done
 
     install -m 0644 "${PROJECT_ROOT}/COPYING" "$FINAL_APPDIR/usr/share/doc/suite-pythoine/COPYING"
-    install -m 0644 "${DOCS_DIR}/README.md" "$FINAL_APPDIR/usr/share/doc/suite-pythoine/README.md"
+    install -m 0644 "${PROJECT_ROOT}/README.md" "$FINAL_APPDIR/usr/share/doc/suite-pythoine/README.md"
     install -m 0644 "${DOCS_DIR}/QA.md" "$FINAL_APPDIR/usr/share/doc/suite-pythoine/QA.md"
     install -m 0644 "${DOCS_DIR}/RELEASE_NOTES.md" "$FINAL_APPDIR/usr/share/doc/suite-pythoine/RELEASE_NOTES.md"
     chmod 0755 "$FINAL_APPDIR/usr/lib/suite-pythoine/suite-pythoine"

@@ -80,4 +80,84 @@ def apply_theme(app: QApplication, theme: str) -> None:
         palette.setColor(QPalette.ColorRole.PlaceholderText, QColor("#767676"))
         palette.setColor(QPalette.ColorRole.Link, QColor("#A94D00"))
         palette.setColor(QPalette.ColorRole.LinkVisited, QColor("#A94D00"))
+    # Disabled is a separate neutral palette group. The two-argument
+    # setColor(role, colour) above also colours Disabled, so restore its own
+    # restrained foregrounds/surfaces after the enabled roles are assigned.
+    disabled = QPalette.ColorGroup.Disabled
+    if theme == "dark":
+        disabled_roles = {
+            QPalette.ColorRole.Window: "#202326",
+            QPalette.ColorRole.WindowText: "#858C93",
+            QPalette.ColorRole.Text: "#858C93",
+            QPalette.ColorRole.Base: "#1C1F22",
+            QPalette.ColorRole.AlternateBase: "#22262A",
+            QPalette.ColorRole.Button: "#24282C",
+            QPalette.ColorRole.ButtonText: "#858C93",
+            QPalette.ColorRole.Highlight: "#41474D",
+            QPalette.ColorRole.HighlightedText: "#A3A9AF",
+            QPalette.ColorRole.PlaceholderText: "#727B83",
+            QPalette.ColorRole.Link: "#858C93",
+            QPalette.ColorRole.LinkVisited: "#858C93",
+        }
+    else:
+        disabled_roles = {
+            QPalette.ColorRole.Window: "#D4D4D4",
+            QPalette.ColorRole.WindowText: "#777777",
+            QPalette.ColorRole.Text: "#777777",
+            QPalette.ColorRole.Base: "#EFEFEF",
+            QPalette.ColorRole.AlternateBase: "#DFDFDF",
+            QPalette.ColorRole.Button: "#DADADA",
+            QPalette.ColorRole.ButtonText: "#777777",
+            QPalette.ColorRole.Highlight: "#C6C6C6",
+            QPalette.ColorRole.HighlightedText: "#686868",
+            QPalette.ColorRole.PlaceholderText: "#939393",
+            QPalette.ColorRole.Link: "#777777",
+            QPalette.ColorRole.LinkVisited: "#777777",
+        }
+    for role, colour in disabled_roles.items():
+        palette.setColor(disabled, role, QColor(colour))
     app.setPalette(palette)
+
+
+def theme_palette_matches(app: QApplication, theme: str) -> bool:
+    """Detect a lost explicit palette without writing preferences or UI state."""
+    theme = normalize_theme(theme)
+    if theme == "system":
+        return True  # The platform remains authoritative in System mode.
+    palette = app.palette()
+    if theme == "dark":
+        active = {
+            QPalette.ColorRole.Window: "#202326",
+            QPalette.ColorRole.WindowText: "#F1F3F4",
+            QPalette.ColorRole.Base: "#151719",
+            QPalette.ColorRole.Text: "#F1F3F4",
+            QPalette.ColorRole.Button: "#292D31",
+            QPalette.ColorRole.ButtonText: "#F1F3F4",
+            QPalette.ColorRole.Highlight: DARK_ACCENT,
+            QPalette.ColorRole.Link: "#FFB15C",
+        }
+        disabled = {
+            QPalette.ColorRole.ButtonText: "#858C93",
+            QPalette.ColorRole.Highlight: "#41474D",
+            QPalette.ColorRole.Link: "#858C93",
+        }
+    else:
+        active = {
+            QPalette.ColorRole.Window: "#D4D4D4",
+            QPalette.ColorRole.WindowText: "#2A2A2A",
+            QPalette.ColorRole.Base: "#F4F4F4",
+            QPalette.ColorRole.Text: "#2A2A2A",
+            QPalette.ColorRole.Button: "#E4E4E4",
+            QPalette.ColorRole.ButtonText: "#2A2A2A",
+            QPalette.ColorRole.Highlight: LIGHT_ACCENT,
+            QPalette.ColorRole.Link: "#A94D00",
+        }
+        disabled = {
+            QPalette.ColorRole.ButtonText: "#777777",
+            QPalette.ColorRole.Highlight: "#C6C6C6",
+            QPalette.ColorRole.Link: "#777777",
+        }
+    return (all(palette.color(role) == (value if isinstance(value, QColor) else QColor(value))
+                for role, value in active.items())
+            and all(palette.color(QPalette.ColorGroup.Disabled, role) == QColor(value)
+                    for role, value in disabled.items()))

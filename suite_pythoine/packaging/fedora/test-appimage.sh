@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 PROGRAM_ROOT="$(cd -- "${SCRIPT_DIR}/../.." && pwd -P)"
-VERSION="1.0.0-x2.6"
+VERSION="1.0.0-x2.10"
 ARCH="${ARCH:-$(uname -m)}"
 APPIMAGE="${1:-${PROGRAM_ROOT}/dist/Suite-Pythoine-${VERSION}-${ARCH}.AppImage}"
 SHA_FILE="${APPIMAGE}.sha256"
