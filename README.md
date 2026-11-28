@@ -18,7 +18,7 @@ discovery, and application management in one consistent interface.
 The individual applications remain useful on their own. Suite Pythoine
 simply gives them a shared home.
 
-**Current release:** `1.0.0-x2.6`
+**Current release:** `1.0.0-x2.10`
 
 **Repository:** https://github.com/brunonlinespace/suite-pythoine
 
@@ -73,7 +73,6 @@ The index below groups the **current applications and companions** by purpose, f
 ## Reading and file inspection
 
 - **[Beespector](https://github.com/brunonlinespace/beespector)** — Read-only binary and hexadecimal file inspection with metadata, signature analysis and exact two-file comparison.
-- **[Beespector Lite](https://github.com/brunonlinespace/beespector-lite)** — Streamlined single-file read-only hex inspector without multi-file comparison.
 - **[Kapitulindo](https://github.com/brunonlinespace/kapitulindo)** — EPUB reader with contents navigation, cross-chapter search and an optional personal book Library.
 - **[Portapad](https://github.com/brunonlinespace/portapad)** — Focused PDF reader with document navigation, contents and search.
 
