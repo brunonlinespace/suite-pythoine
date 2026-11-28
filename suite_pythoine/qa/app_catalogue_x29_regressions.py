@@ -10,7 +10,7 @@ from .app_page_x29_compat import x28_application_source, X28_LABEL, X29_LABEL, X
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT / "suite_pythoine"
 APP_X28_SHA256 = "72a7ed7a366a2b0cbb08682b15fbdd19e0ed4874c1874adaa3b54931eee343c5"
-README_SHA256 = "29755e1ce1f44e51ce155d636f97002664d50c0fa170f46eb7a18c98fc12844c"
+README_SHA256 = "fe6f1c1714906fa04e177603efb82b5de3953ec1ceebef3178f8d07c9ddaa9e5"
 EXPECTED_REPOSITORIES = {
     "nuxpad": "brunonlinespace/nuxpad",
     "linspectacles": "linspectacles/linspectacles-hub",

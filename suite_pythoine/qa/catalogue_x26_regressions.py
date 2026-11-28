@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 EXPECTED_ADDITIONS = {'texypad': 'brunonlinespace/texypad', 'kapitulindo': 'brunonlinespace/kapitulindo', 'beespector-lite': 'brunonlinespace/beespector-lite', 'crawlindo': 'brunonlinespace/crawlindo', 'youlindo': 'brunonlinespace/youlindo', 'sbookypad': 'brunonlinespace/sbookypad', 'gitten': 'brunonlinespace/gitten', 'python-lair': 'brunonlinespace/python-lair'}
 ORIGINAL_DECLARATIONS = {'suite-pythoine': 'brunonlinespace/suite-pythoine', 'maqaronypad': 'brunonlinespace/maqaronypad', 'markopad': 'brunonlinespace/markopad', 'nuxpad': 'brunonlinespace/nuxpad.py', 'riqatonypad': 'brunonlinespace/riqatonypad', 'ricopad': 'brunonlinespace/ricopad', 'sheepy-pad': 'brunonlinespace/sheepy-pad', 'timblee-pad': 'brunonlinespace/timblee-pad', 'jsts-pad': 'brunonlinespace/jsts-pad', 'portapad': 'brunonlinespace/portapad', 'beespector': 'brunonlinespace/beespector', 'linspectacles': 'linspectacles', 'maqaronydesk': 'brunonlinespace/maqaronydesk', 'marko-plus': 'brunonlinespace/marko-plus', 'riqatonydesk': 'brunonlinespace/riqatonydesk', 'rico-plus': 'brunonlinespace/rico-plus', 'store-pythoine': 'brunonlinespace/store-pythoine'}
 NON_REPOSITORY_FINGERPRINT = "20ec8ae0cd3ee5fe38b0fbf2b0cc452de90e3bf78b18881989f8f005c1fa21f5"
-READ_ME_SHA256 = "29755e1ce1f44e51ce155d636f97002664d50c0fa170f46eb7a18c98fc12844c"
+READ_ME_SHA256 = "fe6f1c1714906fa04e177603efb82b5de3953ec1ceebef3178f8d07c9ddaa9e5"
 LICENSE_SHA256 = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
 
 

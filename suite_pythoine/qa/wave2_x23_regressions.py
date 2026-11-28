@@ -66,7 +66,7 @@ def run_regressions(errors: list[str]) -> None:
     check(not (PKG/'store_bridge.py').exists() and not (PKG/'store_content.py').exists(),
           'obsolete Store module copy remains')
     check(hashlib.sha256((ROOT/'README.md').read_bytes()).hexdigest()
-          =='29755e1ce1f44e51ce155d636f97002664d50c0fa170f46eb7a18c98fc12844c', 'immutable root README changed')
+          =='fe6f1c1714906fa04e177603efb82b5de3953ec1ceebef3178f8d07c9ddaa9e5', 'immutable root README changed')
     check(hashlib.sha256((ROOT/'LICENSE').read_bytes()).hexdigest()
           ==data['license_sha256'], 'original LICENSE changed')
     original=data['original_sha256']

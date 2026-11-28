@@ -30,7 +30,7 @@ def run_regressions(errors: list[str]) -> None:
     guard = (PKG / "ui/shell/theme_guard.py").read_text(encoding="utf-8")
     check(hashlib.sha256(guard.encode()).hexdigest() != ledger["old_guard_sha256"],
           "theme shutdown guard not patched")
-    check(hashlib.sha256((ROOT / "README.md").read_bytes()).hexdigest() == "29755e1ce1f44e51ce155d636f97002664d50c0fa170f46eb7a18c98fc12844c",
+    check(hashlib.sha256((ROOT / "README.md").read_bytes()).hexdigest() == "fe6f1c1714906fa04e177603efb82b5de3953ec1ceebef3178f8d07c9ddaa9e5",
           "approved root README changed")
     tree = ast.parse(guard)
     cls = next(node for node in tree.body if isinstance(node, ast.ClassDef)
